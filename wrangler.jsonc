@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Nome do Worker = endereço: https://xtron.<seu-subdominio>.workers.dev
+  "name": "xtron",
+  "main": "./workers/app.ts",
+  "compatibility_date": "2025-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true }
+}

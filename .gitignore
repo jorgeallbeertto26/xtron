@@ -1,0 +1,7 @@
+node_modules/
+build/
+.react-router/
+.wrangler/
+.env
+.dev.vars
+worker-configuration.d.ts
