@@ -15,6 +15,7 @@ const requestHandler = createRequestHandler(
 );
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string;
+const SUPABASE_CHAVE_PUBLICA = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
 // Caminho gerado pelo painel: <uuid da moto>/<uuid da foto>[-mini].<webp|jpg>
 const CAMINHO_FOTO = /^[0-9a-f-]{36}\/[0-9a-f-]{36}(-mini)?\.(webp|jpg)$/;
 
@@ -63,7 +64,25 @@ function comCabecalhosDeSeguranca(resposta: Response): Response {
   return r;
 }
 
+/**
+ * Anti-pausa do Supabase Free: o projeto pausa após 7 dias sem atividade.
+ * O Cron Trigger (grátis) faz uma leitura mínima no catálogo a cada 2 dias.
+ */
+async function manterSupabaseAtivo(): Promise<void> {
+  const resposta = await fetch(`${SUPABASE_URL}/rest/v1/motos?select=id&limit=1`, {
+    headers: { apikey: SUPABASE_CHAVE_PUBLICA, Authorization: `Bearer ${SUPABASE_CHAVE_PUBLICA}` },
+  });
+  if (!resposta.ok) {
+    throw new Error(`Ping do Supabase falhou: HTTP ${resposta.status}`);
+  }
+  console.log("Ping do Supabase ok");
+}
+
 export default {
+  async scheduled(_controller, _env, ctx) {
+    ctx.waitUntil(manterSupabaseAtivo());
+  },
+
   async fetch(request, env, ctx) {
     const { pathname } = new URL(request.url);
     if (pathname.startsWith("/img/")) return servirFoto(request, ctx);
