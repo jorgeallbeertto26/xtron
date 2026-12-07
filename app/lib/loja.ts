@@ -3,6 +3,7 @@ export const LOJA = {
   nome: "X-Tron Nova Iguaçu",
   slogan: "Mobilidade Elétrica · Motos e Peças",
   cidade: "Nova Iguaçu – RJ",
+  cnpj: "60.751.999/0001-32",
   instagram: "https://www.instagram.com/xtron.novaiguacu/",
   instagramUsuario: "@xtron.novaiguacu",
   whatsapp: (import.meta.env.VITE_WHATSAPP ?? "").replace(/\D/g, ""), // DDI+DDD+número, ex.: 5521999999999

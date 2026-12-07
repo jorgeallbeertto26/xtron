@@ -54,7 +54,7 @@ export function Rodape() {
   return (
     <footer className="rodape">
       <div className="container">
-        <p style={{ margin: 0 }}>{LOJA.nome} · {LOJA.slogan}</p>
+        <p style={{ margin: 0 }}>{LOJA.nome} · {LOJA.slogan} · CNPJ {LOJA.cnpj}</p>
         <Link to="/admin">Área restrita</Link>
       </div>
     </footer>
