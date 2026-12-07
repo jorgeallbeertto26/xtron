@@ -30,6 +30,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#050608" />
+        {/* Link de "esqueci minha senha" que caia em outra página do site vai para a tela de senha nova */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'if(location.hash.indexOf("type=recovery")>-1&&location.pathname!=="/admin/nova-senha")location.replace("/admin/nova-senha"+location.hash);',
+          }}
+        />
         <Meta />
         <Links />
       </head>
