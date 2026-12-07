@@ -34,7 +34,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              'if(location.hash.indexOf("type=recovery")>-1&&location.pathname!=="/admin/nova-senha")location.replace("/admin/nova-senha"+location.hash);',
+              'if(/type=(recovery|invite)/.test(location.hash)&&location.pathname!=="/admin/nova-senha")location.replace("/admin/nova-senha"+location.hash);',
           }}
         />
         <Meta />
