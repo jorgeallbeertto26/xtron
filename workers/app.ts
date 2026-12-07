@@ -66,7 +66,7 @@ function comCabecalhosDeSeguranca(resposta: Response): Response {
 
 /**
  * Anti-pausa do Supabase Free: o projeto pausa após 7 dias sem atividade.
- * O Cron Trigger (grátis) faz uma leitura mínima no catálogo a cada 2 dias.
+ * O Cron Trigger (grátis) faz uma leitura mínima no catálogo todo dia, às 06h de Brasília.
  */
 async function manterSupabaseAtivo(): Promise<void> {
   const resposta = await fetch(`${SUPABASE_URL}/rest/v1/motos?select=id&limit=1`, {

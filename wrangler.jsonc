@@ -6,6 +6,10 @@
   "compatibility_date": "2025-10-01",
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
-  // Anti-pausa do Supabase Free (7 dias sem uso): ping às 06h de Brasília, a cada 2 dias
-  "triggers": { "crons": ["0 9 */2 * *"] }
+  // Anti-pausa do Supabase Free (7 dias sem uso): ping diário às 06h de Brasília
+  "triggers": { "crons": ["0 9 * * *"] },
+  "routes": [
+    { "pattern": "xtronmotoeletrica.com.br", "custom_domain": true },
+    { "pattern": "www.xtronmotoeletrica.com.br", "custom_domain": true }
+  ]
 }
